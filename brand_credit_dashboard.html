@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Trial Dashboard - Credit Simulator</title>
+    <!-- Tailwind CSS for clean, rapid styling -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        .locked-tier {
+            background-image: repeating-linear-gradient(45deg, #f3f4f6, #f3f4f6 10px, #e5e7eb 10px, #e5e7eb 20px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-4 font-sans">
+
+    <div class="bg-white rounded-2xl shadow-xl max-w-4xl w-full p-6 md:p-8 border border-gray-100">
+        <!-- Header -->
+        <div class="border-b border-gray-100 pb-6 mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900">Creator Marketplace</h1>
+                <p class="text-sm text-gray-500 mt-1">Simulate your 500-credit free trial pack allocation</p>
+            </div>
+            <div class="bg-blue-50 text-blue-700 px-4 py-2 rounded-full font-semibold text-sm border border-blue-100">
+                🚀 One-Pack Launch Model Active
+            </div>
+        </div>
+
+        <!-- Grid Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+            
+            <!-- Left Side: Controls -->
+            <div class="md:col-span-7 space-y-6">
+                <h2 class="text-lg font-semibold text-gray-800">Available Creator Categories</h2>
+                
+                <!-- Nano Creator Card -->
+                <div class="p-4 rounded-xl border border-gray-200 hover:border-blue-300 transition bg-white shadow-sm flex justify-between items-center">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-gray-900">1) Nano Creator</span>
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full font-medium">&gt; 1k</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-1">Cost: <span class="font-semibold text-blue-600">100 Credits</span> per hire</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="adjustCreator('nano', -1)" class="w-9 h-9 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-xl font-bold text-gray-600 transition cursor-pointer">-</button>
+                        <span id="count-nano" class="w-6 text-center font-bold text-lg text-gray-800">0</span>
+                        <button onclick="adjustCreator('nano', 1)" class="w-9 h-9 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-xl font-bold text-gray-600 transition cursor-pointer">+</button>
+                    </div>
+                </div>
+
+                <!-- Micro Creator Card -->
+                <div class="p-4 rounded-xl border border-gray-200 hover:border-blue-300 transition bg-white shadow-sm flex justify-between items-center">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-gray-900">2) Micro Creator</span>
+                            <span class="text-xs bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full font-medium">1k - 10k</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-1">Cost: <span class="font-semibold text-blue-600">300 Credits</span> per hire</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="adjustCreator('micro', -1)" class="w-9 h-9 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-xl font-bold text-gray-600 transition cursor-pointer">-</button>
+                        <span id="count-micro" class="w-6 text-center font-bold text-lg text-gray-800">0</span>
+                        <button onclick="adjustCreator('micro', 1)" class="w-9 h-9 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-xl font-bold text-gray-600 transition cursor-pointer">+</button>
+                    </div>
+                </div>
+
+                <!-- Mid-Tier Creator (Locked) -->
+                <div class="p-4 rounded-xl border border-dashed border-gray-300 locked-tier flex justify-between items-center opacity-70">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-gray-500">3) Mid-Tier Creator</span>
+                            <span class="text-xs bg-gray-200 text-gray-600 px-2 py-0.5 rounded-full font-medium">Above 10k</span>
+                        </div>
+                        <p class="text-xs text-red-500 font-medium mt-1">🔒 Locked during onboarding trial</p>
+                    </div>
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-wider bg-white px-3 py-1 rounded border border-gray-200 shadow-sm">Locked</span>
+                </div>
+
+                <!-- Quick Presets -->
+                <div class="pt-4 border-t border-gray-100">
+                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Quick Combo Presets</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="loadPreset(2, 1)" class="text-xs bg-gray-100 hover:bg-blue-50 hover:text-blue-600 px-3 py-2 rounded-lg border border-gray-200 font-medium transition cursor-pointer">1 Micro + 2 Nano</button>
+                        <button onclick="loadPreset(5, 0)" class="text-xs bg-gray-100 hover:bg-blue-50 hover:text-blue-600 px-3 py-2 rounded-lg border border-gray-200 font-medium transition cursor-pointer">5 Nano Creators</button>
+                        <button onclick="loadPreset(1, 1)" class="text-xs bg-gray-100 hover:bg-blue-50 hover:text-blue-600 px-3 py-2 rounded-lg border border-gray-200 font-medium transition cursor-pointer">1 Nano + 1 Micro</button>
+                        <button onclick="resetCalculator()" class="text-xs bg-red-50 text-red-600 hover:bg-red-100 px-3 py-2 rounded-lg font-medium transition cursor-pointer ml-auto">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Visual Metrics Card -->
+            <div class="md:col-span-5 bg-gray-900 text-white rounded-2xl p-6 flex flex-col justify-between shadow-inner">
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wider">Live Trial Balance</h3>
+                    
+                    <!-- Main Wallet Counter -->
+                    <div class="mt-4 flex items-baseline gap-1">
+                        <span id="wallet-balance" class="text-5xl font-black tracking-tight transition-all duration-300">500</span>
+                        <span class="text-xl text-gray-400 font-medium">/ 500 Credits</span>
+                    </div>
+
+                    <!-- Progress Bar / Fuel Gauge -->
+                    <div class="w-full bg-gray-800 rounded-full h-3 mt-6 overflow-hidden">
+                        <div id="progress-bar" class="bg-blue-500 h-3 rounded-full transition-all duration-500 ease-out" style="width: 100%;"></div>
+                    </div>
+
+                    <!-- Micro Breakdown Ledger -->
+                    <div class="mt-8 space-y-3 text-sm">
+                        <div class="flex justify-between text-gray-400">
+                            <span>Nano Allocation:</span>
+                            <span id="ledger-nano" class="font-mono text-white">0</span>
+                        </div>
+                        <div class="flex justify-between text-gray-400">
+                            <span>Micro Allocation:</span>
+                            <span id="ledger-micro" class="font-mono text-white">0</span>
+                        </div>
+                        <div class="border-t border-gray-800 pt-3 flex justify-between font-semibold">
+                            <span class="text-gray-400">Total Spent:</span>
+                            <span id="ledger-spent" class="font-mono text-blue-400">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Status Alert Footer -->
+                <div id="status-box" class="mt-8 p-3 rounded-xl bg-gray-800 text-sm text-center font-medium text-gray-300 transition-all duration-300">
+                    💡 Select creators to distribute the trial pack.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Core Business Logic Script -->
+    <script>
+        let creditsLeft = 500;
+        let nanoCount = 0;
+        let microCount = 0;
+
+        const NANO_COST = 100;
+        const MICRO_COST = 300;
+        const MAX_CREDITS = 500;
+
+        function updateUI() {
+            // Calculate total spent
+            const totalSpent = (nanoCount * NANO_COST) + (microCount * MICRO_COST);
+            creditsLeft = MAX_CREDITS - totalSpent;
+
+            // Render numbers securely
+            document.getElementById('count-nano').innerText = nanoCount;
+            document.getElementById('count-micro').innerText = microCount;
+            document.getElementById('wallet-balance').innerText = creditsLeft;
+            
+            document.getElementById('ledger-nano').innerText = `${nanoCount * NANO_COST} cr`;
+            document.getElementById('ledger-micro').innerText = `${microCount * MICRO_COST} cr`;
+            document.getElementById('ledger-spent').innerText = `${totalSpent} cr`;
+
+            // Calculate progress bar percent
+            const percentage = (creditsLeft / MAX_CREDITS) * 100;
+            const progressBar = document.getElementById('progress-bar');
+            progressBar.style.width = `${percentage}%`;
+
+            // Style changes based on budget thresholds
+            const statusBox = document.getElementById('status-box');
+            const balanceDisplay = document.getElementById('wallet-balance');
+
+            if (creditsLeft === 0) {
+                progressBar.className = "bg-green-500 h-3 rounded-full transition-all duration-500";
+                statusBox.className = "mt-8 p-3 rounded-xl bg-green-950/50 text-green-400 text-sm text-center font-semibold border border-green-900";
+                statusBox.innerText = "🎉 Perfect Mix! 500 Credits Fully Utilized";
+                balanceDisplay.className = "text-5xl font-black tracking-tight text-green-400 transition-all";
+            } else if (creditsLeft < 100) {
+                progressBar.className = "bg-amber-500 h-3 rounded-full transition-all duration-500";
+                statusBox.className = "mt-8 p-3 rounded-xl bg-amber-950/50 text-amber-400 text-sm text-center font-medium border border-amber-900";
+                statusBox.innerText = "⚠️ Remaining balance is too low for another hire.";
+                balanceDisplay.className = "text-5xl font-black tracking-tight text-amber-400 transition-all";
+            } else {
+                progressBar.className = "bg-blue-500 h-3 rounded-full transition-all duration-500";
+                statusBox.className = "mt-8 p-3 rounded-xl bg-gray-800 text-sm text-center font-medium text-gray-300";
+                statusBox.innerText = "💡 Keep adding creators to fill your free deployment.";
+                balanceDisplay.className = "text-5xl font-black tracking-tight text-white transition-all";
+            }
+        }
+
+        function adjustCreator(type, amount) {
+            if (type === 'nano') {
+                const nextCost = (nanoCount + amount) * NANO_COST + (microCount * MICRO_COST);
+                if (amount > 0 && nextCost > MAX_CREDITS) return; // Prevent exceeding cap
+                if (nanoCount + amount < 0) return; // Prevent negative counters
+                nanoCount += amount;
+            } else if (type === 'micro') {
+                const nextCost = (nanoCount * NANO_COST) + (microCount + amount) * MICRO_COST;
+                if (amount > 0 && nextCost > MAX_CREDITS) return;
+                if (microCount + amount < 0) return;
+                microCount += amount;
+            }
+            updateUI();
+        }
+
+        function loadPreset(nano, micro) {
+            nanoCount = nano;
+            microCount = micro;
+            updateUI();
+        }
+
+        function resetCalculator() {
+            nanoCount = 0;
+            microCount = 0;
+            updateUI();
+        }
+
+        // Initialize state view on launch
+        updateUI();
+    </script>
+</body>
+</html>
